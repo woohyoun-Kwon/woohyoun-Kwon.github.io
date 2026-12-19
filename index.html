@@ -89,7 +89,7 @@ button{font:inherit; color:inherit}
 }
 .site-header.is-scrolled{border-bottom-color:var(--line); box-shadow:0 10px 30px -26px rgba(27,34,31,.5)}
 .header-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:var(--nav-h)}
-.brand{display:flex; align-items:center; gap:11px; text-decoration:none; flex:none}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; flex:none; min-height:44px}
 .brand__mark{width:38px; height:38px; border-radius:11px; background:var(--accent); display:grid; place-items:center; flex:none}
 .brand__mark svg{width:22px; height:22px}
 .brand__name{display:block; font-weight:750; font-size:16.5px; line-height:1.25; letter-spacing:-.01em}
@@ -97,6 +97,7 @@ button{font:inherit; color:inherit}
 .nav{display:flex; align-items:center; gap:4px}
 .nav a{
   text-decoration:none; font-size:14.5px; font-weight:550; color:var(--ink-soft);
+  display:inline-flex; align-items:center; min-height:44px;
   padding:10px 13px; border-radius:999px; transition:background .2s, color .2s; white-space:nowrap;
 }
 .nav a:hover{background:var(--accent-soft); color:var(--accent-dark)}
@@ -114,8 +115,8 @@ button{font:inherit; color:inherit}
 .menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
 .mobile-nav{
-  display:none; position:fixed; inset:calc(var(--nav-h) + 0px) 0 0 0; z-index:45;
-  background:rgba(246,243,236,.98); padding:18px 20px 32px; overflow-y:auto;
+  display:none; position:fixed; inset:0; z-index:45;
+  background:var(--paper); padding:calc(var(--nav-h) + 40px) 20px 32px; overflow-y:auto;
 }
 .mobile-nav.is-open{display:block}
 .mobile-nav a{
@@ -340,7 +341,7 @@ body.nav-open{overflow:hidden}
 .footer__brand b{display:block; font-size:15px; font-weight:750; line-height:1.3}
 .footer__brand span{display:block; font-size:12px; color:var(--muted)}
 .footer__links{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13.5px; color:var(--ink-soft)}
-.footer__links a{text-decoration:none; padding:6px 0}
+.footer__links a{text-decoration:none; display:inline-flex; align-items:center; min-height:44px; padding:6px 0}
 .footer__links a:hover{color:var(--accent)}
 .footer__notice{margin-top:26px; padding-top:20px; border-top:1px solid var(--line-soft); font-size:12.5px; color:var(--muted); line-height:1.8}
 .footer__copy{margin-top:14px; font-size:12.5px; color:var(--muted)}
@@ -728,7 +729,8 @@ body.nav-open{overflow:hidden}
   var btn = document.querySelector('.menu-btn');
   var panel = document.getElementById('mobileNav');
   function setMenu(open){
-    if(!btn || !panel) return;
+    if(!btn || !panel || !header) return;
+    if(open) panel.style.paddingTop = Math.round(header.getBoundingClientRect().bottom + 10) + 'px';
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
     panel.classList.toggle('is-open', open);
